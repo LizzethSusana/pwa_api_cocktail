@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cócteles App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container py-4">
+    <h1 class="text-center mb-4">🍸 Buscador de Cócteles</h1>
+
+    <div class="input-group mb-4">
+      <input id="search" type="text" class="form-control" placeholder="Ejemplo: margarita, mojito...">
+      <button id="btnSearch" class="btn btn-primary">Buscar</button>
+    </div>
+
+    <div id="results" class="row g-3 justify-content-center"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./main.js"></script>
+  
+  <!-- Registro del Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('[App] SW registrado:', reg.scope))
+        .catch(err => console.error('[App] Error SW:', err));
+    }
+  </script>
+</body>
+</html>
